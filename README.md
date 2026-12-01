@@ -1,4 +1,4 @@
-# SIGILOS
+# COERCERE
 
 Um protótipo curto de jogo narrativo em texto, jogado pelo terminal. Experimente
 as opções, preste atenção ao que acontece e descubra no seu ritmo.
