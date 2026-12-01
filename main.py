@@ -148,7 +148,7 @@ def log_run(battle, encounter_id, inventory_at_start):
 def fight(content, diary, seed, debug, inventory):
     """Uma luta. Retorna a Battle terminada."""
     battle = Battle(content, seed, inventory)
-    narrator = Narrator(content["narration"])
+    narrator = Narrator(content["narration"], content["encounter"]["id"])
     start_inventory = list(inventory)
 
     print("\n" + "=" * WIDTH)
@@ -188,7 +188,7 @@ def run_character(campaign, diary, seed, debug, inventory):
             say("(semente %s)" % battle.seed)
             return
         say("Você venceu.")
-        loot_menu(content, inventory, diary, Narrator(content["narration"]))
+        loot_menu(content, inventory, diary, Narrator(content["narration"], enc_id))
     print()
     for line in content["narration"].get("finale", []):
         say(line)

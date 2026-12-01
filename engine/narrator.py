@@ -2,8 +2,9 @@
 
 
 class Narrator:
-    def __init__(self, narration):
+    def __init__(self, narration, encounter_id=None):
         self.n = narration
+        self.encounter_id = encounter_id
         self._hp_bracket = 0
         self._vigor_bracket = 0
 
@@ -17,6 +18,13 @@ class Narrator:
     def _entry(self, action_id, actor_id):
         entry = self.n.get("actions", {}).get(action_id, {})
         return entry.get(actor_id) or entry.get("default") or {}
+
+    def _text_entry(self, entry, key):
+        if self.encounter_id:
+            encounter_key = "%s@%s" % (key, self.encounter_id)
+            if encounter_key in entry:
+                return entry[encounter_key]
+        return entry.get(key)
 
     def _severity(self, amount):
         sev = self.n.get("severity", {"light_max": 3, "medium_max": 6})
@@ -42,8 +50,9 @@ class Narrator:
             t = ev["turn"]
             if kind == "declare":
                 entry = self._entry(ev["action"], ev["actor"])
-                if entry.get("declare"):
-                    lines.append(entry["declare"])
+                declare = self._text_entry(entry, "declare")
+                if declare:
+                    lines.append(declare)
                 if entry.get("say"):
                     lines.append(entry["say"])
             elif kind == "observe_line":
@@ -57,7 +66,8 @@ class Narrator:
                 if ev["target_dodging"] and entry.get("hit_dodging"):
                     lines.append(self._pick(entry["hit_dodging"], t, ev["index"]))
                 else:
-                    texts = entry.get("hit", {}).get(self._severity(ev["amount"]))
+                    hit_texts = self._text_entry(entry, "hit") or entry.get("hit", {})
+                    texts = hit_texts.get(self._severity(ev["amount"])) if isinstance(hit_texts, dict) else None
                     if texts:
                         lines.append(self._pick(texts, t, ev["index"]))
             elif kind == "dodged":
@@ -68,8 +78,9 @@ class Narrator:
                     lines.append(entry["dodged"])
             elif kind == "fail":
                 entry = self._entry(ev["action"], ev["actor"])
-                if entry.get("fail"):
-                    lines.append(entry["fail"])
+                fail = self._text_entry(entry, "fail")
+                if fail:
+                    lines.append(fail)
             elif kind == "loot":
                 text = self.n.get("loot", {}).get(ev["item"])
                 if text:

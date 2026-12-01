@@ -197,5 +197,206 @@
     "player": ["O mundo esfria. Você cai, e a pedra úmida é a última coisa que sente."],
     "hooded_man": ["O encapuzado cai de joelhos. O braço de metal ainda brilha, fraco, até apagar."],
     "bloated_one": ["O inchado desaba. A pele cede, e a sala se enche de um cheiro doce e podre."]
+  },
+  "ui": {
+    "loot_header": "Itens para saquear:",
+    "loot_leave": "seguir em frente",
+    "inventory_header": "— Itens —",
+    "inventory_empty": "Suas mãos estão vazias."
+  },
+  "between": ["Você respira fundo até as mãos pararem de tremer. Há mais corredor à frente."],
+  "finale": ["O corredor continua, mas isso é tudo por enquanto."],
+  "menu": {
+    "fire": {"label": "Soltar o fogo que vive em você", "aliases": ["fogo", "soltar", "queimar", "chama", "bola de fogo"]},
+    "strike": {"label": "Golpear", "aliases": ["golpear", "bater", "atacar", "soco"]},
+    "dodge": {"label": "Jogar-se de lado", "aliases": ["esquivar", "desviar", "lado", "pular"]},
+    "observe": {"label": "Observar", "aliases": ["observar", "olhar", "ver", "examinar"]},
+    "offer_blood": {"label": "Raspar a palma na pedra", "aliases": ["sangue", "cortar", "raspar", "ferir", "machucar"]},
+    "smear_sigils": {"label": "Passar seu sangue nos sigilos do braço de metal", "aliases": ["untar", "passar", "sigilos"]},
+    "sigil_flame": {"label": "Empunhar o braço de metal", "aliases": ["empunhar", "braço", "braco", "acionar"]}
+  },
+  "severity": {"light_max": 3, "medium_max": 6},
+  "actions": {
+    "fire": {
+      "player": {
+        "declare": "Você deixa o calor subir pelo braço e arremessa uma esfera de fogo.",
+        "hit": {
+          "light": ["A chama o lambe de raspão."],
+          "medium": ["A chama o atinge em cheio. Ele cambaleia, mas continua de pé.", "O fogo explode contra o peito dele. A capa solta fumaça."],
+          "heavy": ["O fogo o engole por um instante. Cheiro de pano e carne queimando.", "A chama o arremessa contra a parede. Ele demora a se levantar."]
+        },
+        "hit@bloated_one": {
+          "light": ["A chama chia contra a pele molhada."],
+          "medium": ["O fogo abre uma ferida fumegante na pele dele."],
+          "heavy": ["A pele dele estoura em vapor."]
+        },
+        "hit@bell_ringer": {
+          "light": ["A chama lambe o braço dele. Ele nem solta o martelo."],
+          "medium": ["O fogo o atinge em cheio. Ele geme, mas continua olhando para o fundo do corredor."],
+          "heavy": ["O fogo o engole. O martelo cai da mão dele por um instante."]
+        },
+        "dodged": "Ele se joga de lado. A chama bate na parede e morre em fagulhas.",
+        "fail": "Você tenta chamar o fogo. Dentro de você, só cinza."
+      }
+    },
+    "strike": {
+      "player": {
+        "declare": "Você avança e desfere um golpe.",
+        "hit": {
+          "light": ["Seu punho acerta algo mole e frio, ou duro por baixo da capa."],
+          "medium": ["Seu golpe o acerta com força."],
+          "heavy": ["Seu golpe o acerta com força."]
+        },
+        "hit@bell_ringer": {
+          "light": ["Seu golpe o acerta no ombro. Ele mal reage."],
+          "medium": ["Seu golpe o acerta com força."],
+          "heavy": ["Seu golpe o acerta com força."]
+        }
+      }
+    },
+    "dodge": {
+      "player": {
+        "declare": "Você se joga para o lado, o corpo inteiro em tensão.",
+        "fail": "Você tenta se jogar para o lado, mas o fôlego não deixa. O corpo não obedece."
+      }
+    },
+    "observe": {
+      "player": {
+        "declare": "Você prende a respiração e o observa com cuidado.",
+        "declare@bell_ringer": "Você força os olhos contra o som e o observa. Algo arranha por trás deles.",
+        "fail@bell_ringer": "O som arranha seus olhos por dentro. Você não aguenta olhar."
+      }
+    },
+    "offer_blood": {
+      "player": {"declare": "Você arrasta a palma contra a pedra áspera da parede até a pele ceder. O sangue escorre quente pelos seus dedos."}
+    },
+    "smear_sigils": {
+      "player": {"declare": "Você abre a palma na borda do metal e passa o sangue pelos sigilos do braço arrancado. Eles bebem. Acendem, vermelhos e molhados."},
+      "hooded_man": {
+        "declare": "Sem pressa, o encapuzado morde a ponta do próprio dedo até sangrar e esfrega o sangue ao longo dos sigilos do braço de metal. Eles ficam vermelhos, molhados e brilhantes.",
+        "say": "— Pague, e ela responde."
+      }
+    },
+    "sigil_flame": {
+      "player": {
+        "declare": "Você ergue o braço arrancado como quem empunha um cajado. Os sigilos acendem, e uma chama sai da palma de metal.",
+        "hit": {
+          "light": ["A chama o lambe de raspão."],
+          "medium": ["A chama o atinge em cheio, e a pele dele estoura em vapor.", "O fogo do braço o queima fundo. Isso o machuca de verdade."],
+          "heavy": ["O fogo do braço o engole."]
+        },
+        "hit@bell_ringer": {
+          "light": ["A chama lambe o braço dele."],
+          "medium": ["O fogo do braço o queima fundo. Ele grita, mas o grito some dentro do som do sino.", "A chama o atinge em cheio. Ele se encolhe sobre o próprio corpo."],
+          "heavy": ["O fogo do braço o engole."]
+        },
+        "dodged": "Ele se joga de lado, e a chama se perde na pedra."
+      },
+      "hooded_man": {
+        "declare": "Os sigilos do braço acendem e uma chama sai da palma de metal.",
+        "hit": {
+          "light": ["A chama te lambe de raspão."],
+          "medium": ["A chama te acerta e a pele do seu braço repuxa.", "O fogo te atinge no ombro. O cheiro de queimado é o seu."],
+          "heavy": ["O fogo te engole. Você grita sem ouvir o próprio grito."]
+        },
+        "dodged": "Você se joga de lado e a chama passa chiando onde você estava.",
+        "dodged_multi": "Você se joga de lado. As chamas passam por você, uma atrás da outra, e se apagam contra a pedra."
+      }
+    },
+    "metal_strike": {
+      "hooded_man": {
+        "declare": "O braço de metal rasga o ar na direção do seu rosto.",
+        "hit": {
+          "light": ["O metal raspa em você."],
+          "medium": ["O braço de metal te acerta no peito. O impacto ressoa nos seus ossos.", "O metal te pega de lado. Você sente as costelas protestarem."],
+          "heavy": ["O metal te esmaga. Algo estala dentro de você."]
+        },
+        "hit_dodging": "Você se joga de lado, mas ele já estava lá."
+      }
+    },
+    "lumber": {"bloated_one": {"declare": "Devagar, o inchado ergue os dois braços. A pele esticada range, prestes a rasgar."}},
+    "crush": {
+      "bloated_one": {
+        "declare": "Os braços inchados descem como dois martelos de carne.",
+        "hit": {
+          "light": ["Os braços raspam em você."],
+          "medium": ["Os braços batem no seu ombro. Algo estala."],
+          "heavy": ["Os braços te esmagam contra o chão. O ar some dos seus pulmões.", "O peso te pega em cheio. Por um instante, tudo fica branco."]
+        },
+        "dodged": "Você se joga de lado. Os braços batem no chão onde você estava, e a pedra racha."
+      }
+    },
+    "shove": {
+      "bloated_one": {
+        "declare": "Ele empurra você com o ombro, sem pressa.",
+        "hit": {
+          "light": ["O ombro úmido te joga contra a parede."],
+          "medium": ["O ombro úmido te joga contra a parede."],
+          "heavy": ["O ombro úmido te joga contra a parede."]
+        }
+      }
+    },
+    "ring_low": {
+      "bell_ringer": {
+        "declare": "O sino toca. O som atravessa você.",
+        "drain": "Seu fôlego arranha, como se o som tivesse levado um pedaço dele."
+      }
+    },
+    "ring_mid": {
+      "bell_ringer": {
+        "declare": "O sino toca de novo, mais fundo. O chão vibra. Ele ergue o martelo mais uma vez.",
+        "drain": "O ar fica pesado demais para respirar fundo."
+      }
+    },
+    "ring_peal": {
+      "bell_ringer": {
+        "declare": "O sino desce como um golpe.",
+        "hit": {
+          "light": ["O som passa raspando e zumbe dentro da sua cabeça."],
+          "medium": ["O som te acerta no peito e você perde o chão por um instante."],
+          "heavy": ["O som te esmaga contra o chão. Seus ouvidos zumbem e tudo some por um instante.", "O badalo te atravessa inteiro. Você sente os dentes tremerem até a raiz."]
+        },
+        "dodged": "Você se joga ao chão. O som passa por cima de você e racha a pedra da parede."
+      }
+    },
+    "claw": {
+      "bell_ringer": {
+        "declare": "Ele se arrasta pelo chão com os braços e crava as unhas no seu tornozelo.",
+        "hit": {
+          "light": ["As unhas rasgam sua pele."],
+          "medium": ["As unhas rasgam sua pele."],
+          "heavy": ["As unhas rasgam sua pele."]
+        }
+      }
+    }
+  },
+  "rules": {
+    "blood_amplifies_innate": {"player": "O sangue escorre pelos seus dedos e o fogo dentro de você ruge, maior do que deveria."},
+    "blood_amplifies_sigil": {
+      "hooded_man": "O sangue nos sigilos ferve. O braço dispara chama após chama, sem pausa.",
+      "player": "O sangue nos sigilos ferve. O braço que você empunha dispara chama após chama, sem pausa."
+    },
+    "damp_resists_innate_fire": {"player": "A pele encharcada engole quase todo o calor. A chama chia e morre."}
+  },
+  "loot": {
+    "metal_arm": "Você apoia o pé no peito dele e puxa. O metal resiste; depois a carne cede com um som molhado. O braço agora é seu, pesado e frio."
+  },
+  "body": {
+    "hp": [
+      {"below": 0.8, "text": "Seu corpo dói."},
+      {"below": 0.5, "text": "Sangue escorre por você. Cada movimento pesa."},
+      {"below": 0.25, "text": "A visão escurece nas bordas. Você mal se sustenta."}
+    ],
+    "vigor": [
+      {"below": 0.5, "text": "Seu fôlego queima."},
+      {"below": 0.2, "text": "O fogo dentro de você está curto, quase apagado."},
+      {"below": 0.01, "text": "Dentro de você só restam cinzas."}
+    ]
+  },
+  "death": {
+    "player": ["O mundo esfria. Você cai, e a pedra úmida é a última coisa que sente."],
+    "hooded_man": ["O encapuzado cai de joelhos. O braço de metal ainda brilha, fraco, até apagar."],
+    "bloated_one": ["O inchado desaba. A pele cede, e a sala se enche de um cheiro doce e podre."],
+    "bell_ringer": ["O Sineiro tomba sobre o próprio braço. O sino balança sozinho por um instante, e então o silêncio cai de uma vez."]
   }
 }

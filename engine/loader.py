@@ -51,6 +51,7 @@ def load_content(base_dir, encounter):
     enc.setdefault("tags", [])
     enc.setdefault("intro", [])
     enc.setdefault("loot", [])
+    enc.setdefault("observe_cost", 0)
     validate(content)
     return content
 

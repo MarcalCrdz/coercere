@@ -1,0 +1,26 @@
+    {
+  "id": "bell_ringer",
+  "name": "o Sineiro",
+  "hp": 34, "vigor": 0, "regen": 0, "tags": [],
+  "observe_cost": 1,
+  "intro": [
+    "Um som grave vem de mais adiante e atravessa o corredor inteiro. Você o sente nos dentes antes de ouvi-lo.",
+    "Numa curva, um sino enorme pende de uma viga de ferro. Ao lado dele, um homem sem as pernas se arrasta pelo chão, com as mãos em carne viva.",
+    "Ele não olha para você. Olha para o fundo do corredor, e ergue o martelo."
+  ],
+  "actions": ["ring_low", "ring_mid", "ring_peal", "claw"],
+  "behavior": {
+    "rules": [
+      {"when": {"self_state": "toll_mid"}, "do": "ring_peal"},
+      {"when": {"self_state": "toll_low"}, "do": "ring_mid"}
+    ],
+    "default": [{"do": "ring_low", "weight": 2}, {"do": "claw", "weight": 1}]
+  },
+  "observe": [
+    {"id": "bell_base", "text": "Um homem sem as pernas, arrastando-se ao lado de um sino enorme. O martelo é pesado demais para as mãos dele, mas ele o ergue mesmo assim."},
+    {"id": "bell_hum", "when": {"state": "toll_low"}, "text": "O sino ainda vibra. O som ainda não passou."},
+    {"id": "bell_raised", "when": {"state": "toll_mid"}, "text": "O martelo está no alto, tremendo. O ar ao redor do sino parece mais denso."},
+    {"id": "bell_wounded", "when": {"hp_frac_below": 0.5}, "text": "Ele sangra pelos braços, mas não solta o martelo."}
+  ],
+  "loot": []
+}

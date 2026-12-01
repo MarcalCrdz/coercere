@@ -89,7 +89,13 @@ class Battle:
                                   self.enemy, self.player, t, self.rng)
 
         # observação lê o estado ANTES do turno acontecer (nada de vazar o futuro)
-        observed = self._observe() if self.actions[player_action].get("observe") else []
+        observe_action = self.actions[player_action].get("observe")
+        observe_cost = self.encounter.get("observe_cost", 0) if observe_action else 0
+        observed = (
+            self._observe()
+            if observe_action and self.player.vigor >= observe_cost
+            else []
+        )
 
         plans = [
             {"actor": self.player, "target": self.enemy, "action": self.actions[player_action], "ok": True},
@@ -136,11 +142,14 @@ class Battle:
     def _prepare(self, plan, group, t):
         actor, action = plan["actor"], plan["action"]
         aid = action["id"]
-        if actor.vigor < action["vigor_cost"]:
+        observe_cost = self.encounter.get("observe_cost", 0) if action.get("observe") else 0
+        if actor.vigor < action["vigor_cost"] + observe_cost:
             plan["ok"] = False
             group.append({"kind": "fail", "actor": actor.id, "action": aid, "reason": "vigor", "turn": t})
             return
         actor.vigor -= action["vigor_cost"]
+        if action.get("observe"):
+            actor.vigor -= observe_cost
         actor.hp -= action["hp_cost"]
         actor.uses[aid] = actor.uses.get(aid, 0) + 1
         for st in action.get("sets_states", []):
